@@ -1262,7 +1262,8 @@ while True:
 #
 #  MINI CONSOLE ESP32 - DINO / SPACE INVADERS / SNAKE / ENDURO /
 #                       BOW & ARROW / BANG BANG
-#  Firmware: MicroPython v1.27.0, ESP32 genérico (não precisa de PSRAM)
+#  Firmware: MicroPython v1.20 ou mais recente (testado na v1.29.0),
+#            ESP32 genérico (não precisa de PSRAM)
 #  Salve este arquivo no ESP32 como main.py para rodar ao ligar.
 #
 # ---------------------------------------------------------------------
