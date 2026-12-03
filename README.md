@@ -108,13 +108,40 @@ Todos os GND precisam estar ligados ao GND do ESP32.
 
 ## Instalação
 
-### 1. Instale as ferramentas no computador
+Há duas formas de instalar: pelo navegador, sem instalar nada no computador, ou pela linha de comando.
+
+### Opção A: pelo navegador
+
+Os dois sites abaixo usam a Web Serial do navegador e só funcionam no **Chrome** ou no **Edge** (desktop). Feche outros programas que estejam usando a porta do ESP32, como o Thonny ou o Arduino IDE.
+
+#### 1. Grave o MicroPython com o ESPTool da Spacehuhn
+
+1. Baixe o firmware **ESP32_GENERIC** em <https://micropython.org/download/ESP32_GENERIC/>. Use a versão 1.20 ou mais recente (o projeto foi testado com a **v1.29.0**).
+2. Conecte o ESP32 por USB e abra <https://esptool.spacehuhn.com/>.
+3. Clique em **Connect** e escolha a porta do ESP32. Se não conectar, segure o botão **BOOT** da placa enquanto conecta.
+4. Clique em **Erase** para apagar a flash e espere terminar.
+5. Selecione o arquivo do firmware e coloque o offset **`0x1000`**.
+6. Clique em **Program** e espere terminar.
+7. Desconecte no site e aperte o botão **EN/RST** da placa.
+
+#### 2. Copie o jogo com o ViperIDE
+
+1. Abra <https://viper-ide.org/> e conecte pela **USB**, escolhendo a porta do ESP32.
+2. No gerenciador de arquivos do ESP32, crie um arquivo chamado **`main.py`** na raiz.
+3. Cole nele todo o conteúdo do [main.py](main.py) deste repositório e salve.
+4. Reinicie o ESP32 (botão **EN/RST**). O jogo abre sozinho.
+
+O ViperIDE também mostra o terminal do MicroPython, o que ajuda a ver mensagens de erro se algo não funcionar.
+
+### Opção B: pela linha de comando
+
+#### 1. Instale as ferramentas no computador
 
 ```bash
 pip install esptool mpremote
 ```
 
-### 2. Grave o MicroPython no ESP32
+#### 2. Grave o MicroPython no ESP32
 
 1. Baixe o firmware **ESP32_GENERIC** em <https://micropython.org/download/ESP32_GENERIC/>. Use a versão 1.20 ou mais recente (o projeto foi testado com a **v1.29.0**).
 2. Conecte o ESP32 por USB e descubra a porta:
@@ -130,7 +157,7 @@ esptool.py --chip esp32 --port PORTA --baud 460800 write_flash -z 0x1000 ESP32_G
 
 Se a gravação não começar, segure o botão **BOOT** da placa enquanto o comando tenta conectar.
 
-### 3. Copie o jogo
+#### 3. Copie o jogo
 
 ```bash
 mpremote connect PORTA cp main.py :main.py
